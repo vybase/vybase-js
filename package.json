@@ -1,0 +1,25 @@
+{
+  "name": "@vybase/js",
+  "version": "0.1.0",
+  "description": "Vybase JavaScript SDK: auth (more services coming).",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsc -p tsconfig.json --noEmit"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vybase/vybase-js.git"
+  },
+  "homepage": "https://github.com/vybase/vybase-js"
+}
