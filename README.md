@@ -1,6 +1,13 @@
-<p align="center"><img src="https://raw.githubusercontent.com/vybase/vybase-js/main/.github/banner.png" alt="Vybase" width="100%"></p>
+<p align="center">
+  <a href="https://vybase.in/"><img src="https://raw.githubusercontent.com/vybase/.github/main/vybase-icon.png" width="80" height="80" alt="Vybase"></a>
+</p>
+<p align="center">
+  <a href="https://vybase.in/">Website</a> · <a href="https://docs.vybase.in/">Documentation</a> · <a href="https://console.vybase.in/">Console</a> · <a href="https://status.vybase.in/">Status</a>
+</p>
 
-# @vybase/js
+# Vybase for JavaScript and TypeScript
+
+Sign users in, manage sessions and listen for authentication changes in your app.
 
 ```bash
 npm install @vybase/js
@@ -8,7 +15,7 @@ npm install @vybase/js
 
 ```js
 import { createClient } from "@vybase/js";
-const zyv = createClient("https://auth.zyvraone.site", "pk_…");
+const zyv = createClient("https://api.vybase.in", "pk_…");
 
 const { data, error } = await zyv.auth.signUp({ email, password });
 await zyv.auth.signInWithOtp({ phone: "+923001234567", channel: "whatsapp" });
@@ -16,11 +23,6 @@ await zyv.auth.signInWithOAuth({ provider: "google", redirectTo: location.origin
 zyv.auth.onAuthStateChange((event, session) => {});
 ```
 
-Every method returns `{ data, error }`; `error.code` is stable. Full reference: `https://auth.zyvraone.site/llms.txt`.
+Every method returns `{ data, error }`; `error.code` is stable. Full reference: `https://api.vybase.in/llms.txt`.
 
----
-
-**Vybase** is the backend for apps built with AI: auth, hosting, database and email in one platform.
-Console: https://console.zyvraone.site · Docs for AI tools: https://auth.zyvraone.site/llms.txt · Built in India by [Zyvraon](https://api.zyvraone.site).
-
-License: MIT
+[Documentation](https://docs.vybase.in/) · [AI reference](https://vybase.in/llms.txt) · [MIT license](LICENSE)

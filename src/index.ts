@@ -2,7 +2,7 @@
  * Vybase JavaScript SDK.
  *
  *   import { createClient } from "@vybase/js";
- *   const zyv = createClient("https://auth.zyvraone.site", "pk_...");
+ *   const zyv = createClient("https://api.vybase.in", "pk_...");
  *   const { data, error } = await zyv.auth.signUp({ email, password });
  *
  * Every method resolves to { data, error } and never throws for API errors. `error.code` is stable —
@@ -72,7 +72,7 @@ export interface ClientOptions {
   /** In browsers, finish OAuth / email-link sign-ins found in the URL on startup. Default true. */
   detectSessionInUrl?: boolean;
   fetch?: typeof fetch;
-  /** Where the hosted login page lives (Zyvraon Account). Default https://id.zyvraone.site */
+  /** Where the hosted login page lives (Zyvraon Account). Default https://id.vybase.in */
   hostedUrl?: string;
 }
 
@@ -116,7 +116,7 @@ async function pkcePair() {
 const err = (code: string, message: string, status = 0): { data: null; error: ZyvError } => ({ data: null, error: { code, message, status } });
 
 export function createClient(url: string, key: string, options: ClientOptions = {}) {
-  if (!url) throw new Error("createClient: url is required, e.g. https://auth.zyvraone.site");
+  if (!url) throw new Error("createClient: url is required, e.g. https://api.vybase.in");
   if (!key) throw new Error("createClient: key is required — your project's publishable key (pk_…)");
   if (key.startsWith("sk_") && typeof (globalThis as { window?: unknown }).window !== "undefined") {
     console.warn("[zyvraon] A secret key (sk_…) is being used in a browser. Use the publishable key (pk_…) in client code.");
@@ -253,7 +253,7 @@ export function createClient(url: string, key: string, options: ClientOptions = 
       if (!redirectTo) return err("redirect_required", "Pass redirectTo when not running in a browser.");
       const { verifier, challenge } = await pkcePair();
       await storage.set(verifierKey, verifier);
-      const u = new URL(`${(options.hostedUrl ?? "https://id.zyvraone.site").replace(/\/+$/, "")}/login/${encodeURIComponent(key)}`);
+      const u = new URL(`${(options.hostedUrl ?? "https://id.vybase.in").replace(/\/+$/, "")}/login/${encodeURIComponent(key)}`);
       u.search = new URLSearchParams({ redirect_to: redirectTo, code_challenge: challenge, api: base }).toString();
       if (!p.skipBrowserRedirect && loc) loc.assign(u.toString());
       return { data: { url: u.toString() }, error: null };
