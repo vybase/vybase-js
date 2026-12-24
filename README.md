@@ -10,7 +10,7 @@
 Sign users in, manage sessions and listen for authentication changes in your app.
 
 ```bash
-npm install @vybase/js
+npm install https://docs.vybase.in/downloads/vybase-js.tgz
 ```
 
 ```js
@@ -25,4 +25,4 @@ zyv.auth.onAuthStateChange((event, session) => {});
 
 Every method returns `{ data, error }`; `error.code` is stable. Full reference: `https://api.vybase.in/llms.txt`.
 
-[Documentation](https://docs.vybase.in/) · [AI reference](https://vybase.in/llms.txt) · [MIT license](LICENSE)
+[Download checksums](https://docs.vybase.in/downloads/SHA256SUMS) · [Documentation](https://docs.vybase.in/) · [AI reference](https://vybase.in/llms.txt) · [MIT license](LICENSE)
