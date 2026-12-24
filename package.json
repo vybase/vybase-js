@@ -1,19 +1,51 @@
 {
   "name": "@vybase/js",
   "version": "0.1.0",
-  "description": "Sign users in, manage sessions and listen for authentication changes in your app.",
+  "description": "Vybase JavaScript SDK: sign-in (email, codes, Google, WhatsApp, 2FA), database (rules, live updates, batches, transactions), storage, functions and email. Works in browsers, React, Next.js and Node.",
+  "keywords": [
+    "vybase",
+    "backend",
+    "baas",
+    "auth",
+    "authentication",
+    "database",
+    "realtime",
+    "storage",
+    "serverless",
+    "functions",
+    "firebase-alternative",
+    "supabase-alternative",
+    "whatsapp-otp",
+    "2fa"
+  ],
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./workflow": {
+      "types": "./dist/workflow.d.ts",
+      "default": "./dist/workflow.js"
+    }
+  },
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE"
   ],
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "tsc -p tsconfig.json --noEmit"
   },
   "license": "MIT",
+  "author": "Zyvraon",
   "devDependencies": {
     "typescript": "^7.0.2"
   },
@@ -21,5 +53,8 @@
     "type": "git",
     "url": "git+https://github.com/vybase/vybase-js.git"
   },
-  "homepage": "https://docs.vybase.in/auth/"
+  "homepage": "https://docs.vybase.in/",
+  "bugs": {
+    "url": "https://github.com/vybase/vybase-js/issues"
+  }
 }
