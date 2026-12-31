@@ -135,7 +135,7 @@ export interface AuthSettings {
     google_client_ids: string[];
     sms: boolean;
     whatsapp: boolean;
-    /** "Continue with Zyvraon" is on. */
+    /** "Continue with Vybase" is on. */
     vybase: boolean;
     /** Same as `vybase` (older name). */
     zyvraon: boolean;
@@ -207,7 +207,7 @@ export interface ClientOptions {
     /** In browsers, finish OAuth / email-link sign-ins found in the URL on startup. Default true. */
     detectSessionInUrl?: boolean;
     fetch?: typeof fetch;
-    /** Where the hosted login page lives (Zyvraon Account). Default https://id.vybase.in */
+    /** Where the hosted login page lives (Vybase Account). Default https://id.vybase.in */
     hostedUrl?: string;
     /** Your project id (for storage public links before any upload/list). */
     projectId?: string;
