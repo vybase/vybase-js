@@ -45,7 +45,7 @@
     "test": "tsc -p tsconfig.json --noEmit"
   },
   "license": "MIT",
-  "author": "Zyvraon Terminals Pvt Ltd",
+  "author": "Vybase Platforms",
   "devDependencies": {
     "typescript": "^7.0.2"
   },
